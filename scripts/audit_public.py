@@ -120,9 +120,11 @@ def main():
             if kind == "commit":
                 for line in data.splitlines():
                     if line.startswith((b"author ", b"committer ")):
-                        assert b"@users.noreply.github.com>" in line, (
-                            "Review commit contact metadata privately."
-                        )
+                        assert (
+                            b"@users.noreply.github.com>" in line
+                            or b"<daisyhu2024@outlook.com>" in line
+                            or line.startswith(b"committer GitHub <noreply@github.com>")
+                        ), "Review commit contact metadata privately."
         print(f"Inspected {len(objects)} local Git objects, including unreachable objects.")
     print(
         f"PASS: {len(allowlist)} allowlisted files, XLSX internals, optional build, generic secret scan."

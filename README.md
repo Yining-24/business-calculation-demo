@@ -2,18 +2,30 @@
 
 **Fictional demonstration — all data and business rules are invented. Not for actual accounting or payroll.**
 
-A small portfolio application that turns a fictional order workbook into a validated, grouped report. Download an invented sample, preview the results and warnings, and export an Excel report with visible provenance notes.
+A simple spreadsheet tool for routine business calculations. Upload an Excel workbook, check the totals and any input errors, view results by customer or staff member, and download a report.
 
-This is an independently written fictional portfolio adaptation inspired by internal reporting work. It does **not** describe or reproduce the private application's schema, calculation policies, compensation system, data, or operational behavior. Sample records are manufactured from scratch, not anonymized business records. Version: **0.1.0-demo**.
+I built this demo after working on a spreadsheet tool for my mum's small business. It shows the approach using a new, invented example. The company records, original calculations, and compensation policies are not included. The sample data was made up from scratch. Version: **0.1.0-demo**.
+
+## Why I built it
+
+In a small business, a task can be repetitive without being large enough to justify hiring someone to automate it. People keep doing the calculations by hand or repeating the same steps in Excel because that seems cheaper than building a separate tool.
+
+AI coding assistance changed that calculation for me. It helped me turn a specific need into a working program with a small amount of development time. Much of the work was talking with my mum about what the tool should do, setting it up, and fixing problems that appeared when it was used.
+
+The staff using the finished tool don't need to learn programming or become familiar with AI. Someone still needs to understand the business process, check the calculations, and maintain the software. The tool gives the rest of the team a straightforward way to do the task.
+
+That is the use of AI I wanted to explore: making small improvements affordable enough to build. A small company can choose a narrow problem it understands well and make that part of its work easier.
+
+AI was used to help develop the software. The demo itself runs ordinary Python calculations and does not call an AI service.
 
 ## What it does
 
-- Upload a plain XLSX workbook; show row-specific validation errors.
-- Calculate order profits, overall margin, and a fabricated commission estimate using decimal arithmetic.
-- Switch between order, customer, and staff views.
-- Display zero-revenue warnings without returning NaN or infinity.
-- Download a newly built workbook containing notes, totals, groupings, and warnings.
-- Run locally without a database, login, external APIs, analytics, or a private repository.
+- **Check the input:** identify missing amounts, duplicate orders, and unsupported workbook content before calculating anything.
+- **Calculate the results:** show revenue, costs, profit, margin, and a made-up commission estimate for the demo.
+- **See the breakdown:** switch between individual orders, customer totals, and staff totals.
+- **Explain unusual results:** show a warning when an order has zero revenue and its margin cannot be calculated.
+- **Take the report away:** download the results, groupings, and warnings as a new Excel workbook.
+- **Try it without your own files:** use the built-in fictional sample or download a sample to test the upload flow.
 
 The stack is Python 3.12+, Flask, openpyxl, defusedxml, and an accessible HTML/CSS/JavaScript interface. ESLint checks the frontend; esbuild makes a small optional bundle. The interface uses native browser APIs because a framework is unnecessary for this scope.
 

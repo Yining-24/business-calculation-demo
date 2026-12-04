@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A fictional spreadsheet reporting portfolio demonstration. All data and business rules are invented.">
+  <meta name="description" content="A spreadsheet tool for routine business calculations. Upload Excel, check totals and warnings, and download a report. All demo data and rules are invented.">
   <title>Business Calculation Demo · Fictional portfolio</title>
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/app.js"></script>
@@ -15,15 +15,15 @@
     <span class="sidebar-label">WORKSPACE</span>
     <a class="nav active" href="#main"><span aria-hidden="true">▦</span> Report workspace <span class="nav-dot"></span></a>
     <a class="nav" href="#model"><span aria-hidden="true">≡</span> The fictional model</a>
-    <div class="sidebar-bottom"><span class="pill">FICTIONAL PORTFOLIO</span><p>A small tool.<br>A clearer spreadsheet.</p><span id="version">0.1.0-demo</span> · local demonstration</div>
+    <div class="sidebar-bottom"><span class="pill">FICTIONAL PORTFOLIO</span><p>Built around<br>everyday tasks.</p><span id="version">0.1.0-demo</span> · local demonstration</div>
   </aside>
   <div class="page">
     <header class="topbar"><span>Portfolio <span class="slash">/</span> Calculation workspace</span><span class="local"><i></i> Local demo</span></header>
     <main id="main">
-      <div class="heading"><div><p class="eyebrow">FROM ROWS TO RESULTS</p><h1>Make the numbers readable.</h1><p class="subtitle">Validate a workbook. Understand the totals. Take a clear report away.</p></div><span class="edition">DEMO<br><strong>01</strong></span></div>
+      <div class="heading"><div><p class="eyebrow">FROM ROWS TO RESULTS</p><h1>Turn spreadsheet rows into a report.</h1><p class="subtitle">Upload Excel, check totals and warnings, and download the results.</p></div><span class="edition">DEMO<br><strong>01</strong></span></div>
       <div class="fiction-banner"><span aria-hidden="true">✳</span><p><strong>Fictional demonstration — all data and business rules are invented.</strong><br>Not for actual accounting or payroll. Only use fictional data here.</p></div>
       <section class="intake" aria-labelledby="intake-title">
-        <div class="intake-copy"><span class="step">01 / INPUT</span><h2 id="intake-title">Start with a workbook</h2><p>One sheet. Six columns. A complete view.</p><button id="use-sample" class="button primary">Use fictional sample <span aria-hidden="true">↗</span></button><a class="text-link" href="/api/sample" download>Download sample workbook ↓</a><a class="subtle-link" href="/api/sample/invalid" download>Try an invalid fictional sample</a></div>
+        <div class="intake-copy"><span class="step">01 / INPUT</span><h2 id="intake-title">Start with a workbook</h2><p>Try the made-up example, or upload your own fictional data.</p><button id="use-sample" class="button primary">Use fictional sample <span aria-hidden="true">↗</span></button><a class="text-link" href="/api/sample" download>Download sample workbook ↓</a><a class="subtle-link" href="/api/sample/invalid" download>Try an invalid fictional sample</a></div>
         <form id="upload-form" class="upload-area"><span class="upload-symbol" aria-hidden="true">↑</span><label for="workbook">Choose your fictional workbook</label><p>Plain .xlsx · up to 4 MiB · up to 1,000 orders</p><input id="workbook" name="file" type="file" accept=".xlsx" aria-describedby="file-status"><p id="file-status">No file selected</p><button class="button secondary" id="validate" type="submit">Validate & preview</button></form>
       </section>
       <div id="status" role="status" aria-live="polite" class="status">Ready when you are. Explore the fictional sample to get started.</div>
@@ -35,8 +35,8 @@
         <section class="detail-card" aria-labelledby="detail-title"><div class="table-top"><h3 id="detail-title">A closer look</h3><div class="view-switch" role="group" aria-label="Report grouping"><button class="selected" data-view="orders" aria-pressed="true">Orders</button><button data-view="customers" aria-pressed="false">Customers</button><button data-view="staff" aria-pressed="false">Staff</button></div></div><div class="table-scroll"><table><caption id="table-caption" class="sr-only">Fictional orders in demo currency units</caption><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div><div class="table-footer"><span id="row-count"></span><span>All amounts in demo currency units (DCU)</span></div></section>
         <p class="report-note">Commission is a fabricated estimate: 4% of each order’s positive profit, rounded per order, then summed. A loss never offsets another order’s commission.</p>
       </section>
-      <section id="empty" class="empty"><span aria-hidden="true">▤</span><div><h3>A report starts with a little clarity.</h3><p>Your totals, groupings, and validation warnings will appear here.</p></div></section>
-      <section id="model" class="model"><div><span class="step">THE FICTIONAL MODEL</span><h2>Simple rules. Visible assumptions.</h2><p>This independent portfolio adaptation is inspired by internal reporting work. Its schema, data, and rules are invented for demonstration.</p></div><dl><div><dt>Profit</dt><dd>Revenue − direct cost − processing cost</dd></div><div><dt>Margin</dt><dd>Profit ÷ revenue; N/A when revenue is zero</dd></div><div><dt>Commission</dt><dd>4% of each positive order profit; round half up to cents</dd></div></dl></section>
+      <section id="empty" class="empty"><span aria-hidden="true">▤</span><div><h3>Your report will appear here.</h3><p>Your totals, groupings, and validation warnings will appear here.</p></div></section>
+      <section id="model" class="model"><div><span class="step">THE FICTIONAL MODEL</span><h2>A small tool for a routine task.</h2><p>Inspired by spreadsheet work at my mum’s small business. I used AI to help build the original tool, so staff could use a simple program without learning to code. This demo uses invented data and rules.</p></div><dl><div><dt>Profit</dt><dd>Revenue − direct cost − processing cost</dd></div><div><dt>Margin</dt><dd>Profit ÷ revenue; N/A when revenue is zero</dd></div><div><dt>Commission</dt><dd>4% of each positive order profit; round half up to cents</dd></div></dl></section>
       <footer><span>Business Calculation Demo</span><span>Fictional data. Invented rules. Local processing.</span></footer>
     </main>
   </div>

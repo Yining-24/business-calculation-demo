@@ -2,7 +2,7 @@
 
 **Fictional demonstration — all data and business rules are invented. Not for actual accounting or payroll.**
 
-This walkthrough uses four manufactured orders. No real records are required.
+This demo shows a routine that staff could use without learning to code: upload a spreadsheet, check the results, and download a report. It is inspired by a tool I built for my mum's small business with AI coding assistance. The calculations below use four made-up orders and invented rules.
 
 1. Run the local app and open http://127.0.0.1:5000.
 2. Select **Use fictional sample**. The summary shows 26,300.00 DCU revenue, 6,000.00 DCU profit, 22.81% overall margin, and 256.00 DCU fictional commission.
