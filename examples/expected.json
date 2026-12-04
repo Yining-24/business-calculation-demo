@@ -1,0 +1,19 @@
+{
+  "provenance": "Fictional demonstration — all data and business rules are invented. Not for actual accounting or payroll.",
+  "summary": {"revenue":"26300.00", "direct_cost":"19500.00", "processing_cost":"800.00", "profit":"6000.00", "margin_percent":"22.81", "commission":"256.00", "order_count":4},
+  "groups": {
+    "customers": [
+      {"name":"Demo Customer A","revenue":"16700.00","direct_cost":"12500.00","processing_cost":"600.00","profit":"3600.00","margin_percent":"21.56","commission":"160.00","order_count":2},
+      {"name":"Demo Customer B","revenue":"9600.00","direct_cost":"7000.00","processing_cost":"200.00","profit":"2400.00","margin_percent":"25.00","commission":"96.00","order_count":1},
+      {"name":"Demo Customer C","revenue":"0.00","direct_cost":"0.00","processing_cost":"0.00","profit":"0.00","margin_percent":null,"commission":"0.00","order_count":1}
+    ],
+    "staff": [
+      {"name":"Demo Staff 01","revenue":"16700.00","direct_cost":"12500.00","processing_cost":"600.00","profit":"3600.00","margin_percent":"21.56","commission":"160.00","order_count":2},
+      {"name":"Demo Staff 02","revenue":"9600.00","direct_cost":"7000.00","processing_cost":"200.00","profit":"2400.00","margin_percent":"25.00","commission":"96.00","order_count":2}
+    ]
+  },
+  "order_profits":["4000.00","2400.00","-400.00","0.00"],
+  "order_margins":["32.00","25.00","-9.52",null],
+  "order_commissions":["160.00","96.00","0.00","0.00"],
+  "warnings":[{"order_id":"DEMO-004","message":"Margin is N/A because revenue is zero."}]
+}
