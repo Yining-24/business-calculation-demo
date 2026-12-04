@@ -6,6 +6,29 @@ A simple spreadsheet tool for routine business calculations. Upload an Excel wor
 
 I built this demo after working on a spreadsheet tool for my mum's small business. It shows the approach using a new, invented example. The company records, original calculations, and compensation policies are not included. The sample data was made up from scratch. Version: **0.1.0-demo**.
 
+## Try it on your Mac
+
+You only need **Python 3.12 or newer**. Node.js, npm, an AI account, and an API key are not needed to try the app.
+
+1. On this repository's GitHub page, click **Code → Download ZIP**. Unzip it in Finder.
+2. Open **Terminal** with **Command + Space**, type `Terminal`, and press Return.
+3. Type `cd` followed by a space. Drag the unzipped project folder from Finder into Terminal, then press Return. This opens Terminal in the correct folder, even if its name has spaces.
+4. Paste this command and press Return:
+
+   ```sh
+   bash scripts/start_mac.sh
+   ```
+
+   The launcher checks Python, creates a project-only `.venv`, installs the runtime packages, and starts the app. The first run needs an internet connection for the package download. If Python is missing or too old, install a stable version from [Python's macOS downloads](https://www.python.org/downloads/macos/), reopen Terminal, and try again.
+
+5. Keep Terminal open. Open **http://127.0.0.1:5050** in Safari or Chrome, then click **Use fictional sample**.
+
+You should see **26,300.00 DCU revenue**, **6,000.00 DCU profit**, **22.81% margin**, **256.00 DCU fictional commission**, and one warning for **DEMO-004**. Try the **Customers** and **Staff** views, then **Download report**. That is enough to test the main flow without providing any data.
+
+Press **Control + C** in Terminal to stop the app. To start it again, run the same command. If port 5050 is busy, run `bash scripts/start_mac.sh 5051` and open **http://127.0.0.1:5051** instead.
+
+For the upload test, exact expected results, and common errors, see the [step-by-step Mac guide](docs/MAC_QUICKSTART.md).
+
 ## Why I built it
 
 In a small business, a task can be repetitive without being large enough to justify hiring someone to automate it. People keep doing the calculations by hand or repeating the same steps in Excel because that seems cheaper than building a separate tool.
@@ -29,15 +52,15 @@ AI was used to help develop the software. The demo itself runs ordinary Python c
 
 The stack is Python 3.12+, Flask, openpyxl, defusedxml, and an accessible HTML/CSS/JavaScript interface. ESLint checks the frontend; esbuild makes a small optional bundle. The interface uses native browser APIs because a framework is unnecessary for this scope.
 
-## Run locally
+## Developer setup
 
-Use Python 3.12+ and Node.js 20.19+ (Node is needed only for frontend checks/build).
+The Mac quick start above is sufficient to run the app. The commands below also install development tools and build the optional frontend bundle. Use Python 3.12+ and Node.js 20.19+ for these checks.
 
 ```sh
-python -m venv .venv
+python3 -m venv .venv
 # macOS/Linux:
 source .venv/bin/activate
-# Windows PowerShell instead: .venv\Scripts\Activate.ps1
+# Windows PowerShell: create with py -3 -m venv .venv, then .venv\Scripts\Activate.ps1
 python -m pip install -r requirements-dev.txt
 npm ci
 npm run lint
@@ -45,7 +68,7 @@ npm run build
 python -m reporting_demo
 ```
 
-Open **http://127.0.0.1:5000**. The server binds to localhost, with debugging and the reloader disabled. The source interface also works without a frontend build; when present, `web-build` is served instead. Do not expose the development server publicly.
+This manual start uses **http://127.0.0.1:5000**. The Mac launcher uses port **5050**; you can choose a different port if needed. To choose another port manually, run `python -m reporting_demo --port 5051`. The server binds to localhost, with debugging and the reloader disabled. The source interface works without a frontend build; when present, `web-build` is served instead. Do not expose the development server publicly.
 
 Select **Use fictional sample** for an immediate preview, or **Download sample workbook** to try the full upload flow. Only use manufactured data. [Demo walkthrough](docs/DEMO.md).
 
@@ -113,4 +136,4 @@ The generator checks its result against hand-authored `expected.json` and produc
 - XML/archive limits, formula rejection, literal-text exports, local host/origin checks, and a content security policy reduce common risks. They do not make this a production service or a hardened upload sandbox.
 - No authentication, production deployment, real payroll logic, real accounting guarantees, currency conversion, external integrations, or telemetry is included. Do not upload private records or expose this app to a network.
 
-See [maintenance](docs/MAINTENANCE.md), [LinkedIn drafts](docs/LINKEDIN.md), and [publication/licensing status](NOTICE.md). No license is granted by this repository; confirm publication rights before changing visibility.
+See the [Mac quick start](docs/MAC_QUICKSTART.md), [maintenance](docs/MAINTENANCE.md), and [publication/licensing status](NOTICE.md). No license is granted by this repository; confirm publication rights before changing visibility.

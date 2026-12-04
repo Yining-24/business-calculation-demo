@@ -135,7 +135,7 @@ def create_app():
     return app
 
 
-def run():
+def run(port=5000):
     # Access logs are unnecessary here; avoid keeping request URLs or filenames.
     logging.getLogger("werkzeug").setLevel(logging.ERROR)
-    create_app().run(host="127.0.0.1", port=5000, debug=False, use_reloader=False)
+    create_app().run(host="127.0.0.1", port=port, debug=False, use_reloader=False)
